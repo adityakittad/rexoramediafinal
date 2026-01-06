@@ -233,6 +233,7 @@ export default function AdminDashboard({ onLogout }) {
       
       toast.success('Project deleted successfully');
       fetchProjects();
+      fetchDashboardStats(); // Refresh stats
     } catch (error) {
       console.error('Error deleting project:', error);
       toast.error('Failed to delete project');
