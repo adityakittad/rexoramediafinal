@@ -356,6 +356,7 @@ export default function AdminDashboard({ onLogout }) {
       
       toast.success('Site settings saved successfully!');
       fetchSiteSettings();
+      fetchDashboardStats(); // Refresh stats
     } catch (error) {
       console.error('Error saving site settings:', error);
       toast.error('Failed to save site settings');
