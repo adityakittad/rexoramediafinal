@@ -145,6 +145,37 @@ export default function HomePage({ onCreditsClick }) {
       <div className="noise-overlay" />
       <div className="gradient-orbs" />
       
+      {/* Navigation Bar */}
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-[#050505]/80 backdrop-blur-md border-b border-[rgba(255,255,255,0.08)]">
+        <div className="max-w-7xl mx-auto px-6 py-4">
+          <div className="flex items-center justify-between">
+            {/* Logo */}
+            <div className="flex items-center">
+              {siteSettings?.logo ? (
+                <img 
+                  src={siteSettings.logo} 
+                  alt="Logo" 
+                  className="h-10 w-auto object-contain"
+                  data-testid="site-logo"
+                />
+              ) : (
+                <h1 className="text-2xl font-bold text-[#D4AF37]" data-testid="site-logo-text">
+                  {siteSettings?.hero_title || "Rexora Media"}
+                </h1>
+              )}
+            </div>
+            
+            {/* Navigation Links */}
+            <div className="hidden md:flex items-center gap-8">
+              <a href="#portfolio" className="text-[#a1a1aa] hover:text-[#D4AF37] transition-colors">Portfolio</a>
+              <a href="#services" className="text-[#a1a1aa] hover:text-[#D4AF37] transition-colors">Services</a>
+              <a href="#about" className="text-[#a1a1aa] hover:text-[#D4AF37] transition-colors">About</a>
+              <a href="#contact" className="text-[#a1a1aa] hover:text-[#D4AF37] transition-colors">Contact</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+      
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden" data-testid="hero-section">
         <div 
