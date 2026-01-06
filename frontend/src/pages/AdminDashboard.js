@@ -9,7 +9,7 @@ const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
 export default function AdminDashboard({ onLogout }) {
-  const [activeTab, setActiveTab] = useState('projects');
+  const [activeTab, setActiveTab] = useState('dashboard');
   const [projects, setProjects] = useState([]);
   const [uploading, setUploading] = useState(false);
   const [formData, setFormData] = useState({
@@ -24,6 +24,13 @@ export default function AdminDashboard({ onLogout }) {
     title: '',
     description: '',
     category: ''
+  });
+  
+  // Dashboard Stats State
+  const [dashboardStats, setDashboardStats] = useState({
+    total_projects: 0,
+    active_services: 0,
+    recent_projects: 0
   });
   
   // Site Settings State
@@ -44,6 +51,7 @@ export default function AdminDashboard({ onLogout }) {
   const [logoPreview, setLogoPreview] = useState('');
 
   useEffect(() => {
+    fetchDashboardStats();
     fetchProjects();
     fetchSiteSettings();
   }, []);
