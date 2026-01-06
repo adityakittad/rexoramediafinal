@@ -381,6 +381,18 @@ export default function AdminDashboard({ onLogout }) {
         {/* Tabs */}
         <div className="flex gap-4 mb-8 border-b border-[rgba(255,255,255,0.08)]">
           <button
+            onClick={() => setActiveTab('dashboard')}
+            className={`px-6 py-3 font-medium transition-colors ${
+              activeTab === 'dashboard'
+                ? 'text-[#D4AF37] border-b-2 border-[#D4AF37]'
+                : 'text-[#a1a1aa] hover:text-white'
+            }`}
+            data-testid="dashboard-tab"
+          >
+            <Settings className="w-4 h-4 inline mr-2" />
+            Dashboard
+          </button>
+          <button
             onClick={() => setActiveTab('projects')}
             className={`px-6 py-3 font-medium transition-colors ${
               activeTab === 'projects'
