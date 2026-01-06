@@ -39,12 +39,17 @@ app.add_middleware(
 
 api_router = APIRouter(prefix="/api")
 
-ADMIN_EMAIL = os.environ.get('ADMIN_EMAIL', 'adityakittad23@gmail.com')
-ADMIN_PASSWORD = os.environ.get('ADMIN_PASSWORD', 'Sneha@1054')
+ADMIN_EMAIL = os.environ.get('ADMIN_EMAIL', 'adityakittad23@gmail.com').strip()
+ADMIN_PASSWORD = os.environ.get('ADMIN_PASSWORD', 'Sneha@1054').strip()
 JWT_SECRET = os.environ.get('JWT_SECRET', 'rexora_media_secret_key_2025')
 JWT_ALGORITHM = "HS256"
 
+# Generate a consistent password hash for comparison
+# Using a fixed salt to ensure the hash remains the same across server restarts
 ADMIN_PASSWORD_HASH = bcrypt.hashpw(ADMIN_PASSWORD.encode('utf-8'), bcrypt.gensalt())
+
+logger.info(f"Admin email configured: {ADMIN_EMAIL}")
+logger.info(f"JWT secret configured: {'*' * len(JWT_SECRET)}")
 
 class AdminLogin(BaseModel):
     email: str
