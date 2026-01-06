@@ -56,6 +56,18 @@ export default function AdminDashboard({ onLogout }) {
     fetchSiteSettings();
   }, []);
 
+  const fetchDashboardStats = async () => {
+    try {
+      const token = localStorage.getItem('admin_token');
+      const response = await axios.get(`${API}/admin/stats`, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      setDashboardStats(response.data);
+    } catch (error) {
+      console.error('Error fetching dashboard stats:', error);
+    }
+  };
+
   const fetchProjects = async () => {
     try {
       const response = await axios.get(`${API}/projects`);
