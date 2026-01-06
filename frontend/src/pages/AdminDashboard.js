@@ -676,6 +676,9 @@ export default function AdminDashboard({ onLogout }) {
                   <p className="text-xs text-[#a1a1aa] mt-2">
                     Maximum file size: 2MB. Recommended: PNG or SVG with transparent background.
                   </p>
+                  <p className="text-xs text-[#D4AF37] mt-2 font-medium">
+                    ℹ️ After uploading, the logo will appear in the navigation bar at the top of your website. Refresh the homepage to see changes.
+                  </p>
                 </div>
               </div>
             </div>
