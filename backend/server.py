@@ -156,6 +156,36 @@ async def admin_login(login_data: AdminLogin):
 async def verify_admin(payload: dict = Depends(verify_token)):
     return {"valid": True, "email": payload['email']}
 
+@api_router.get("/admin/stats")
+async def get_admin_stats(payload: dict = Depends(verify_token)):
+    """Get dashboard statistics"""
+    try:
+        # Count total projects
+        total_projects = await db.projects.count_documents({})
+        
+        # Get site settings to count active services
+        settings = await db.site_settings.find_one({"id": "site_settings"})
+        active_services = len(settings.get("services", [])) if settings else 0
+        
+        # Get recent projects (last 7 days)
+        seven_days_ago = datetime.now(timezone.utc) - timedelta(days=7)
+        recent_projects = await db.projects.count_documents({
+            "created_at": {"$gte": seven_days_ago.isoformat()}
+        })
+        
+        return {
+            "total_projects": total_projects,
+            "active_services": active_services,
+            "recent_projects": recent_projects
+        }
+    except Exception as e:
+        logger.error(f"Error fetching admin stats: {str(e)}")
+        return {
+            "total_projects": 0,
+            "active_services": 0,
+            "recent_projects": 0
+        }
+
 @api_router.post("/projects", response_model=ProjectResponse)
 async def create_project(
     title: str = Form(...),
