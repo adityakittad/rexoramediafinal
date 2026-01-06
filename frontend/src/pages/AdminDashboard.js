@@ -175,6 +175,7 @@ export default function AdminDashboard({ onLogout }) {
       const thumbnailInput = document.getElementById('thumbnail-input');
       if (thumbnailInput) thumbnailInput.value = '';
       fetchProjects();
+      fetchDashboardStats(); // Refresh stats
     } catch (error) {
       console.error('Error uploading project:', error);
       
