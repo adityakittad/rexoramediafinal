@@ -418,6 +418,80 @@ export default function AdminDashboard({ onLogout }) {
           </button>
         </div>
 
+        {/* Dashboard Tab */}
+        {activeTab === 'dashboard' && (
+          <motion.div
+            className="space-y-8"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+          >
+            <div className="glass-card p-8 rounded-lg">
+              <h2 className="text-2xl font-bold mb-6">Overview</h2>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {/* Total Projects */}
+                <div className="bg-[#1a1a1a] p-6 rounded-lg border border-[rgba(255,255,255,0.08)]" data-testid="stat-total-projects">
+                  <div className="flex items-center justify-between mb-4">
+                    <h3 className="text-[#a1a1aa] text-sm font-medium">Total Projects</h3>
+                    <Upload className="w-5 h-5 text-[#D4AF37]" />
+                  </div>
+                  <p className="text-4xl font-bold text-white">{dashboardStats.total_projects}</p>
+                  <p className="text-sm text-[#a1a1aa] mt-2">Projects uploaded</p>
+                </div>
+
+                {/* Active Services */}
+                <div className="bg-[#1a1a1a] p-6 rounded-lg border border-[rgba(255,255,255,0.08)]" data-testid="stat-active-services">
+                  <div className="flex items-center justify-between mb-4">
+                    <h3 className="text-[#a1a1aa] text-sm font-medium">Active Services</h3>
+                    <Settings className="w-5 h-5 text-[#D4AF37]" />
+                  </div>
+                  <p className="text-4xl font-bold text-white">{dashboardStats.active_services}</p>
+                  <p className="text-sm text-[#a1a1aa] mt-2">Services available</p>
+                </div>
+
+                {/* Recent Projects */}
+                <div className="bg-[#1a1a1a] p-6 rounded-lg border border-[rgba(255,255,255,0.08)]" data-testid="stat-recent-projects">
+                  <div className="flex items-center justify-between mb-4">
+                    <h3 className="text-[#a1a1aa] text-sm font-medium">Recent Projects</h3>
+                    <Image className="w-5 h-5 text-[#D4AF37]" />
+                  </div>
+                  <p className="text-4xl font-bold text-white">{dashboardStats.recent_projects}</p>
+                  <p className="text-sm text-[#a1a1aa] mt-2">Last 7 days</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Quick Actions */}
+            <div className="glass-card p-8 rounded-lg">
+              <h2 className="text-2xl font-bold mb-6">Quick Actions</h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <button
+                  onClick={() => setActiveTab('projects')}
+                  className="flex items-center gap-4 p-6 bg-[#1a1a1a] hover:bg-[#252525] border border-[rgba(255,255,255,0.08)] rounded-lg transition-colors"
+                  data-testid="quick-action-projects"
+                >
+                  <Upload className="w-8 h-8 text-[#D4AF37]" />
+                  <div className="text-left">
+                    <h3 className="font-bold text-lg">Manage Projects</h3>
+                    <p className="text-sm text-[#a1a1aa]">Upload and edit your portfolio projects</p>
+                  </div>
+                </button>
+
+                <button
+                  onClick={() => setActiveTab('settings')}
+                  className="flex items-center gap-4 p-6 bg-[#1a1a1a] hover:bg-[#252525] border border-[rgba(255,255,255,0.08)] rounded-lg transition-colors"
+                  data-testid="quick-action-settings"
+                >
+                  <Settings className="w-8 h-8 text-[#D4AF37]" />
+                  <div className="text-left">
+                    <h3 className="font-bold text-lg">Site Settings</h3>
+                    <p className="text-sm text-[#a1a1aa]">Update services, content, and contact info</p>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        )}
+
         {/* Projects Tab */}
         {activeTab === 'projects' && (
           <>
